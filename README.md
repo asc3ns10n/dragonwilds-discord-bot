@@ -2,7 +2,7 @@
 
 A small Discord bot that lets trusted friends run `/dragonwilds status` and
 `/dragonwilds restart` for one fixed Docker container. Commands are restricted to one Discord
-server, one channel, and either configured role IDs or Discord server administrators.
+server, one channel, and configured user IDs, optional role IDs, or Discord server administrators.
 
 The default container name and 30-second restart timeout match the
 [indifferentbroccoli Dragonwilds image](https://github.com/indifferentbroccoli/runescape-dragonwilds-server-docker).
@@ -16,8 +16,8 @@ The default container name and 30-second restart timeout match the
 3. Open **Installation**, enable **Guild Install**, and add the `bot` and `applications.commands`
    scopes. The bot does not need any Discord permissions.
 4. Use the generated install link to add it to your Discord server.
-5. In Discord, enable **User Settings > Advanced > Developer Mode**. Right-click your server,
-   command channel, and trusted-friends role to copy their IDs.
+5. In Discord, enable **User Settings > Advanced > Developer Mode**. Right-click your server and
+   command channel to copy their IDs. Right-click each trusted friend and choose **Copy User ID**.
 
 ## 2. Configure it on Unraid
 
@@ -81,8 +81,9 @@ docker rm dragonwilds-discord-bot
   only exposes inspect/restart calls for the configured container, but a compromised bot process
   could still access the socket. Keep the image and dependencies updated and do not expose ports
   from this container.
-- Keep `DISCORD_ALLOWED_ROLE_IDS` limited to a dedicated role. Leaving it blank is the safer
-  administrator-only mode.
+- Put trusted friends' numeric IDs in `DISCORD_ALLOWED_USER_IDS`, separated by commas. Usernames
+  and display names will not work. `DISCORD_ALLOWED_ROLE_IDS` is optional and can remain blank.
+- If both allowlists are blank, only Discord server administrators can use the commands.
 - Discord's **Server Settings > Integrations** can further hide or restrict the commands by role
   and channel; the bot still enforces its own checks even if those UI settings are changed.
 

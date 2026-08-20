@@ -5,9 +5,11 @@ def context(**overrides: object) -> AuthorizationContext:
     values: dict[str, object] = {
         "expected_guild_id": 1,
         "expected_channel_id": 2,
+        "allowed_user_ids": frozenset({4}),
         "allowed_role_ids": frozenset({3}),
         "actual_guild_id": 1,
         "actual_channel_id": 2,
+        "actual_user_id": 4,
         "member_role_ids": frozenset({3}),
         "is_administrator": False,
     }
@@ -16,7 +18,11 @@ def context(**overrides: object) -> AuthorizationContext:
 
 
 def test_allows_configured_role() -> None:
-    assert is_authorized(context())
+    assert is_authorized(context(actual_user_id=99))
+
+
+def test_allows_configured_user_without_role() -> None:
+    assert is_authorized(context(member_role_ids=frozenset()))
 
 
 def test_allows_administrator_without_configured_role() -> None:
@@ -31,5 +37,11 @@ def test_denies_other_channel() -> None:
     assert not is_authorized(context(actual_channel_id=99, is_administrator=True))
 
 
-def test_empty_role_list_means_admin_only() -> None:
-    assert not is_authorized(context(allowed_role_ids=frozenset(), member_role_ids=frozenset({3})))
+def test_empty_allowlists_mean_admin_only() -> None:
+    assert not is_authorized(
+        context(
+            allowed_user_ids=frozenset(),
+            allowed_role_ids=frozenset(),
+            member_role_ids=frozenset({3}),
+        )
+    )

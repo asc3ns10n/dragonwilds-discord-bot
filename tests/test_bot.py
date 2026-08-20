@@ -11,6 +11,7 @@ def config() -> Config:
         token="secret",
         guild_id=1,
         channel_id=2,
+        allowed_user_ids=frozenset({42}),
         allowed_role_ids=frozenset({3}),
         container_name="runescape-dragonwilds",
         docker_socket="/var/run/docker.sock",

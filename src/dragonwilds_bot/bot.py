@@ -34,9 +34,11 @@ class DragonwildsCommands(app_commands.Group):
             AuthorizationContext(
                 expected_guild_id=self._config.guild_id,
                 expected_channel_id=self._config.channel_id,
+                allowed_user_ids=self._config.allowed_user_ids,
                 allowed_role_ids=self._config.allowed_role_ids,
                 actual_guild_id=interaction.guild_id,
                 actual_channel_id=interaction.channel_id,
+                actual_user_id=interaction.user.id,
                 member_role_ids=member_role_ids,
                 is_administrator=is_administrator,
             )
