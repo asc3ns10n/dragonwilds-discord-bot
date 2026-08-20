@@ -22,10 +22,14 @@ class FakeResponse:
 @pytest.mark.parametrize(
     ("payload", "expected"),
     [
-        ({"State": {"Status": "running", "Health": {"Status": "healthy"}}, "Name": "/game"},
-         ContainerState(name="game", status="running", health="healthy")),
-        ({"State": {"Status": "exited"}, "Name": "/game"},
-         ContainerState(name="game", status="exited", health=None)),
+        (
+            {"State": {"Status": "running", "Health": {"Status": "healthy"}}, "Name": "/game"},
+            ContainerState(name="game", status="running", health="healthy"),
+        ),
+        (
+            {"State": {"Status": "exited"}, "Name": "/game"},
+            ContainerState(name="game", status="exited", health=None),
+        ),
     ],
 )
 async def test_inspect_parses_container_state(
