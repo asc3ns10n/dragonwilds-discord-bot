@@ -24,7 +24,8 @@ The default container name and 30-second restart timeout match the
 Unraid's **Add Container** screen pulls an existing image; it does not build a Dockerfile. This
 repository includes a GitHub Actions workflow that publishes the image for you:
 
-1. Create a public GitHub repository and push this project to its `main` branch.
+1. Create a GitHub repository and push this project to its `main` branch. The source repository
+   may be public or private.
 2. Open the repository's **Actions** tab and confirm **Publish container image** completes.
 3. Open the package from the repository page, choose **Package settings**, and change its
    visibility to **Public**. Public GHCR images can be pulled by Unraid without registry login.
@@ -43,7 +44,7 @@ The workflow uses GitHub's built-in token; you do not need to create a registry 
 5. Set **Extra Parameters** to:
 
    ```text
-   --group-add=281 --read-only --cap-drop=ALL --security-opt=no-new-privileges:true
+   --restart=unless-stopped --read-only --cap-drop=ALL --cap-add=SETUID --cap-add=SETGID --security-opt=no-new-privileges:true
    ```
 
 6. Choose **Add another Path, Port, Variable, Label or Device** and add this path:
@@ -69,6 +70,10 @@ The workflow uses GitHub's built-in token; you do not need to create a registry 
    | Restart cooldown | `RESTART_COOLDOWN_SECONDS` | `60` | Yes |
 
 8. Click **Apply**. Once it starts, toggle **Autostart** on for the bot in the Docker page.
+
+The image starts with only the `SETUID` and `SETGID` capabilities, detects the mounted Docker
+socket's group, and then drops permanently to its unprivileged user. This avoids hard-coding a
+Docker group ID and works without checking it in the Unraid terminal.
 
 The included [Unraid template](templates/dragonwilds-discord-bot.xml) contains the same settings
 for future publication through Community Applications. Replace its `YOUR_GITHUB_USERNAME`

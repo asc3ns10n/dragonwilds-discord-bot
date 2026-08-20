@@ -15,5 +15,4 @@ ENV PYTHONUNBUFFERED=1 \
 RUN useradd --create-home --uid 1000 --shell /usr/sbin/nologin bot
 COPY --from=builder /install /usr/local
 
-USER bot
-ENTRYPOINT ["dragonwilds-bot"]
+ENTRYPOINT ["dragonwilds-launcher"]

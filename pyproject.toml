@@ -21,6 +21,7 @@ dev = [
 
 [project.scripts]
 dragonwilds-bot = "dragonwilds_bot.bot:main"
+dragonwilds-launcher = "dragonwilds_bot.launcher:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

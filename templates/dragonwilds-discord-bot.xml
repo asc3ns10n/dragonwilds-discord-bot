@@ -10,11 +10,11 @@
   <TemplateURL>https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/DragonwildsBot/main/templates/dragonwilds-discord-bot.xml</TemplateURL>
   <ReadMe>https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/DragonwildsBot/main/README.md</ReadMe>
   <Overview>Lets authorized Discord users check or restart one RuneScape: Dragonwilds Docker container.</Overview>
-  <Category>GameServers:Tools</Category>
-  <Requires>Discord bot token and read/write access to /var/run/docker.sock. The default Docker socket group ID is 281 on Unraid.</Requires>
+  <Category>GameServers: Tools:</Category>
+  <Requires>Discord bot token and read/write access to /var/run/docker.sock.</Requires>
   <Date>2026-08-20</Date>
   <MinVer>6.12</MinVer>
-  <ExtraParams>--group-add=281 --read-only --cap-drop=ALL --security-opt=no-new-privileges:true</ExtraParams>
+  <ExtraParams>--restart=unless-stopped --read-only --cap-drop=ALL --cap-add=SETUID --cap-add=SETGID --security-opt=no-new-privileges:true</ExtraParams>
 
   <Config Name="Docker socket" Target="/var/run/docker.sock" Default="/var/run/docker.sock" Mode="rw" Description="Allows the bot to inspect and restart the configured container." Type="Path" Display="always" Required="true" Mask="false">/var/run/docker.sock</Config>
   <Config Name="Discord bot token" Target="DISCORD_BOT_TOKEN" Default="" Mode="" Description="Secret token from the Discord Developer Portal." Type="Variable" Display="always" Required="true" Mask="true"/>

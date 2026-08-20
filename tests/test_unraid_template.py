@@ -19,9 +19,11 @@ def test_unraid_template_contains_required_runtime_configuration() -> None:
 def test_unraid_template_preserves_container_hardening() -> None:
     extra_parameters = root_parameters()
 
-    assert "--group-add=281" in extra_parameters
+    assert "--restart=unless-stopped" in extra_parameters
     assert "--read-only" in extra_parameters
     assert "--cap-drop=ALL" in extra_parameters
+    assert "--cap-add=SETUID" in extra_parameters
+    assert "--cap-add=SETGID" in extra_parameters
     assert "--security-opt=no-new-privileges:true" in extra_parameters
 
 
