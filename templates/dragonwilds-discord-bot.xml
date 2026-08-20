@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Container version="2">
   <Name>dragonwilds-discord-bot</Name>
-  <Repository>ghcr.io/YOUR_GITHUB_USERNAME/dragonwilds-discord-bot:latest</Repository>
-  <Registry>https://ghcr.io/YOUR_GITHUB_USERNAME/dragonwilds-discord-bot</Registry>
+  <Repository>ghcr.io/asc3ns10n/dragonwilds-discord-bot:latest</Repository>
+  <Registry>https://github.com/asc3ns10n/dragonwilds-discord-bot/pkgs/container/dragonwilds-discord-bot</Registry>
   <Network>bridge</Network>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
-  <Project>https://github.com/YOUR_GITHUB_USERNAME/DragonwildsBot</Project>
-  <TemplateURL>https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/DragonwildsBot/main/templates/dragonwilds-discord-bot.xml</TemplateURL>
-  <ReadMe>https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/DragonwildsBot/main/README.md</ReadMe>
+  <Project>https://github.com/asc3ns10n/dragonwilds-discord-bot</Project>
+  <TemplateURL>https://raw.githubusercontent.com/asc3ns10n/dragonwilds-discord-bot/main/templates/dragonwilds-discord-bot.xml</TemplateURL>
+  <ReadMe>https://raw.githubusercontent.com/asc3ns10n/dragonwilds-discord-bot/main/README.md</ReadMe>
   <Overview>Lets authorized Discord users check or restart one RuneScape: Dragonwilds Docker container.</Overview>
   <Category>GameServers: Tools:</Category>
   <Requires>Discord bot token and read/write access to /var/run/docker.sock.</Requires>

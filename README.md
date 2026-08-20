@@ -24,13 +24,12 @@ The default container name and 30-second restart timeout match the
 Unraid's **Add Container** screen pulls an existing image; it does not build a Dockerfile. This
 repository includes a GitHub Actions workflow that publishes the image for you:
 
-1. Create a GitHub repository and push this project to its `main` branch. The source repository
-   may be public or private.
+1. Push changes to this repository's `main` branch. The source repository may be public or
+   private.
 2. Open the repository's **Actions** tab and confirm **Publish container image** completes.
 3. Open the package from the repository page, choose **Package settings**, and change its
    visibility to **Public**. Public GHCR images can be pulled by Unraid without registry login.
-4. Your image address is
-   `ghcr.io/YOUR_GITHUB_USERNAME/dragonwilds-discord-bot:latest`.
+4. Your image address is `ghcr.io/asc3ns10n/dragonwilds-discord-bot:latest`.
 
 The workflow uses GitHub's built-in token; you do not need to create a registry password.
 
@@ -38,8 +37,7 @@ The workflow uses GitHub's built-in token; you do not need to create a registry 
 
 1. Open **Docker**, choose **Add Container**, and turn on **Advanced View**.
 2. Set **Name** to `dragonwilds-discord-bot`.
-3. Set **Repository** to
-   `ghcr.io/YOUR_GITHUB_USERNAME/dragonwilds-discord-bot:latest`, replacing the username.
+3. Set **Repository** to `ghcr.io/asc3ns10n/dragonwilds-discord-bot:latest`.
 4. Set **Network Type** to `Bridge` and leave **Privileged** off.
 5. Set **Extra Parameters** to:
 
@@ -76,8 +74,7 @@ socket's group, and then drops permanently to its unprivileged user. This avoids
 Docker group ID and works without checking it in the Unraid terminal.
 
 The included [Unraid template](templates/dragonwilds-discord-bot.xml) contains the same settings
-for future publication through Community Applications. Replace its `YOUR_GITHUB_USERNAME`
-placeholders before publishing it.
+for future publication through Community Applications.
 
 The commands are registered directly to the configured Discord server, so they should appear
 quickly. In the configured channel, try:
