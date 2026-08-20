@@ -64,3 +64,12 @@ async def test_docker_error_does_not_expose_response_body() -> None:
         await client.restart("game", timeout_seconds=30)
 
     assert "sensitive" not in str(error.value)
+
+
+@pytest.mark.parametrize("body", ["not-json", "[]", '{"State": "running"}'])
+async def test_inspect_wraps_invalid_responses(body: str) -> None:
+    client = DockerClient("/var/run/docker.sock")
+    client._request = AsyncMock(return_value=FakeResponse(200, body))  # type: ignore[method-assign]
+
+    with pytest.raises(DockerError, match="invalid data"):
+        await client.inspect("game")

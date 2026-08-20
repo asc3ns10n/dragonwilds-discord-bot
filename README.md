@@ -33,15 +33,26 @@ Edit `.env` and set the token, Discord IDs, and the reported socket group ID. Co
 name with `docker ps -a --format '{{.Names}}'`; change `DRAGONWILDS_CONTAINER_NAME` if yours is
 different.
 
-If your Compose manager uses a project-level environment field instead of reading `.env` for
-`${DOCKER_GID}`, set `DOCKER_GID` there as well.
-
-## 3. Build and start
+## 3. Build and start from the Unraid terminal
 
 ```sh
-docker compose up -d --build
-docker compose logs -f dragonwilds-bot
+docker build -t dragonwilds-discord-bot:local .
+docker run -d \
+  --name dragonwilds-discord-bot \
+  --restart unless-stopped \
+  --env-file .env \
+  --group-add "$(stat -c '%g' /var/run/docker.sock)" \
+  --mount type=bind,src=/var/run/docker.sock,dst=/var/run/docker.sock \
+  --read-only \
+  --cap-drop ALL \
+  --security-opt no-new-privileges:true \
+  dragonwilds-discord-bot:local
+docker logs -f dragonwilds-discord-bot
 ```
+
+This path uses Docker commands already available in Unraid and does not require a Compose plugin.
+If you use the Compose Manager plugin, `compose.yaml` provides the equivalent deployment; set
+`DOCKER_GID` as a project environment variable if that plugin does not use `.env` for interpolation.
 
 The commands are registered directly to the configured Discord server, so they should appear
 quickly. In the configured channel, try:
@@ -57,7 +68,10 @@ to the bot container log with the Discord user and ID for auditing.
 ## Updating
 
 ```sh
-docker compose up -d --build
+docker build -t dragonwilds-discord-bot:local .
+docker stop dragonwilds-discord-bot
+docker rm dragonwilds-discord-bot
+# Re-run the docker run command from step 3.
 ```
 
 ## Security notes

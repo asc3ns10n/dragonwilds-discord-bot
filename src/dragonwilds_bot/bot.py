@@ -83,7 +83,6 @@ class DragonwildsCommands(app_commands.Group):
                     self._config.container_name,
                     timeout_seconds=self._config.restart_timeout_seconds,
                 )
-                state = await self._docker.inspect(self._config.container_name)
             except DockerError as error:
                 LOGGER.exception("Container restart failed")
                 await interaction.followup.send(f"Restart failed: {error}", ephemeral=True)
@@ -96,8 +95,20 @@ class DragonwildsCommands(app_commands.Group):
                 interaction.user,
                 interaction.user.id,
             )
+            try:
+                state = await self._docker.inspect(self._config.container_name)
+            except DockerError as error:
+                LOGGER.exception("Post-restart status check failed")
+                await interaction.followup.send(
+                    f"The restart succeeded, but its status could not be checked: {error}",
+                    ephemeral=True,
+                )
+                return
+
+            health = f", health: **{state.health}**" if state.health else ""
             await interaction.followup.send(
-                f"Restarted `{state.name}`. Current state: **{state.status}**.", ephemeral=True
+                f"Restarted `{state.name}`. Current state: **{state.status}**{health}.",
+                ephemeral=True,
             )
 
 

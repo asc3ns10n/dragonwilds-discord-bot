@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
 from urllib.parse import quote
@@ -52,13 +53,20 @@ class DockerClient:
         try:
             if response.status != 200:
                 raise DockerError(f"Docker inspect failed (HTTP {response.status})")
-            payload = await response.json(content_type=None)
+            try:
+                payload = await response.json(content_type=None)
+            except (TypeError, ValueError) as error:
+                raise DockerError("Docker inspect returned invalid data") from error
         finally:
             response.release()
 
+        if not isinstance(payload, Mapping):
+            raise DockerError("Docker inspect returned invalid data")
         state = payload.get("State", {})
+        if not isinstance(state, Mapping):
+            raise DockerError("Docker inspect returned invalid data")
         health_data = state.get("Health")
-        health = health_data.get("Status") if isinstance(health_data, dict) else None
+        health = health_data.get("Status") if isinstance(health_data, Mapping) else None
         return ContainerState(
             name=str(payload.get("Name", container_name)).removeprefix("/"),
             status=str(state.get("Status", "unknown")),
