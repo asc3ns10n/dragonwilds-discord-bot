@@ -1,0 +1,16 @@
+README.md
+pyproject.toml
+src/dragonwilds_bot/__init__.py
+src/dragonwilds_bot/authorization.py
+src/dragonwilds_bot/bot.py
+src/dragonwilds_bot/config.py
+src/dragonwilds_bot/docker_client.py
+src/dragonwilds_discord_bot.egg-info/PKG-INFO
+src/dragonwilds_discord_bot.egg-info/SOURCES.txt
+src/dragonwilds_discord_bot.egg-info/dependency_links.txt
+src/dragonwilds_discord_bot.egg-info/entry_points.txt
+src/dragonwilds_discord_bot.egg-info/requires.txt
+src/dragonwilds_discord_bot.egg-info/top_level.txt
+tests/test_authorization.py
+tests/test_config.py
+tests/test_docker_client.py
