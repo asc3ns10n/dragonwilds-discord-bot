@@ -19,40 +19,60 @@ The default container name and 30-second restart timeout match the
 5. In Discord, enable **User Settings > Advanced > Developer Mode**. Right-click your server and
    command channel to copy their IDs. Right-click each trusted friend and choose **Copy User ID**.
 
-## 2. Configure it on Unraid
+## 2. Publish the image
 
-From an Unraid terminal, place this project somewhere persistent, then run:
+Unraid's **Add Container** screen pulls an existing image; it does not build a Dockerfile. This
+repository includes a GitHub Actions workflow that publishes the image for you:
 
-```sh
-cd /mnt/user/appdata/dragonwilds-discord-bot
-cp .env.example .env
-stat -c '%g' /var/run/docker.sock
-```
+1. Create a public GitHub repository and push this project to its `main` branch.
+2. Open the repository's **Actions** tab and confirm **Publish container image** completes.
+3. Open the package from the repository page, choose **Package settings**, and change its
+   visibility to **Public**. Public GHCR images can be pulled by Unraid without registry login.
+4. Your image address is
+   `ghcr.io/YOUR_GITHUB_USERNAME/dragonwilds-discord-bot:latest`.
 
-Edit `.env` and set the token, Discord IDs, and the reported socket group ID. Confirm the target
-name with `docker ps -a --format '{{.Names}}'`; change `DRAGONWILDS_CONTAINER_NAME` if yours is
-different.
+The workflow uses GitHub's built-in token; you do not need to create a registry password.
 
-## 3. Build and start from the Unraid terminal
+## 3. Add it through the Unraid WebUI
 
-```sh
-docker build -t dragonwilds-discord-bot:local .
-docker run -d \
-  --name dragonwilds-discord-bot \
-  --restart unless-stopped \
-  --env-file .env \
-  --group-add "$(stat -c '%g' /var/run/docker.sock)" \
-  --mount type=bind,src=/var/run/docker.sock,dst=/var/run/docker.sock \
-  --read-only \
-  --cap-drop ALL \
-  --security-opt no-new-privileges:true \
-  dragonwilds-discord-bot:local
-docker logs -f dragonwilds-discord-bot
-```
+1. Open **Docker**, choose **Add Container**, and turn on **Advanced View**.
+2. Set **Name** to `dragonwilds-discord-bot`.
+3. Set **Repository** to
+   `ghcr.io/YOUR_GITHUB_USERNAME/dragonwilds-discord-bot:latest`, replacing the username.
+4. Set **Network Type** to `Bridge` and leave **Privileged** off.
+5. Set **Extra Parameters** to:
 
-This path uses Docker commands already available in Unraid and does not require a Compose plugin.
-If you use the Compose Manager plugin, `compose.yaml` provides the equivalent deployment; set
-`DOCKER_GID` as a project environment variable if that plugin does not use `.env` for interpolation.
+   ```text
+   --group-add=281 --read-only --cap-drop=ALL --security-opt=no-new-privileges:true
+   ```
+
+6. Choose **Add another Path, Port, Variable, Label or Device** and add this path:
+
+   | Field | Value |
+   |---|---|
+   | Config Type | Path |
+   | Name | Docker socket |
+   | Container Path | `/var/run/docker.sock` |
+   | Host Path | `/var/run/docker.sock` |
+   | Access Mode | Read/Write |
+
+7. Add the following entries with **Config Type** set to **Variable**:
+
+   | Name | Key | Value | Required |
+   |---|---|---|---|
+   | Discord bot token | `DISCORD_BOT_TOKEN` | Your private token | Yes |
+   | Discord server ID | `DISCORD_GUILD_ID` | Your server ID | Yes |
+   | Discord channel ID | `DISCORD_CHANNEL_ID` | Your channel ID | Yes |
+   | Allowed user IDs | `DISCORD_ALLOWED_USER_IDS` | Comma-separated user IDs | No |
+   | Dragonwilds container | `DRAGONWILDS_CONTAINER_NAME` | `runescape-dragonwilds` | Yes |
+   | Restart timeout | `RESTART_TIMEOUT_SECONDS` | `30` | Yes |
+   | Restart cooldown | `RESTART_COOLDOWN_SECONDS` | `60` | Yes |
+
+8. Click **Apply**. Once it starts, toggle **Autostart** on for the bot in the Docker page.
+
+The included [Unraid template](templates/dragonwilds-discord-bot.xml) contains the same settings
+for future publication through Community Applications. Replace its `YOUR_GITHUB_USERNAME`
+placeholders before publishing it.
 
 The commands are registered directly to the configured Discord server, so they should appear
 quickly. In the configured channel, try:
@@ -67,12 +87,10 @@ to the bot container log with the Discord user and ID for auditing.
 
 ## Updating
 
-```sh
-docker build -t dragonwilds-discord-bot:local .
-docker stop dragonwilds-discord-bot
-docker rm dragonwilds-discord-bot
-# Re-run the docker run command from step 3.
-```
+Push changes to `main` and wait for the publishing workflow. In Unraid, open **Docker**, choose
+**Check for Updates**, then apply the bot's update.
+
+For local development or Compose-based deployment, `compose.yaml` remains available.
 
 ## Security notes
 

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Container version="2">
+  <Name>dragonwilds-discord-bot</Name>
+  <Repository>ghcr.io/YOUR_GITHUB_USERNAME/dragonwilds-discord-bot:latest</Repository>
+  <Registry>https://ghcr.io/YOUR_GITHUB_USERNAME/dragonwilds-discord-bot</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Project>https://github.com/YOUR_GITHUB_USERNAME/DragonwildsBot</Project>
+  <TemplateURL>https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/DragonwildsBot/main/templates/dragonwilds-discord-bot.xml</TemplateURL>
+  <ReadMe>https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/DragonwildsBot/main/README.md</ReadMe>
+  <Overview>Lets authorized Discord users check or restart one RuneScape: Dragonwilds Docker container.</Overview>
+  <Category>GameServers:Tools</Category>
+  <Requires>Discord bot token and read/write access to /var/run/docker.sock. The default Docker socket group ID is 281 on Unraid.</Requires>
+  <Date>2026-08-20</Date>
+  <MinVer>6.12</MinVer>
+  <ExtraParams>--group-add=281 --read-only --cap-drop=ALL --security-opt=no-new-privileges:true</ExtraParams>
+
+  <Config Name="Docker socket" Target="/var/run/docker.sock" Default="/var/run/docker.sock" Mode="rw" Description="Allows the bot to inspect and restart the configured container." Type="Path" Display="always" Required="true" Mask="false">/var/run/docker.sock</Config>
+  <Config Name="Discord bot token" Target="DISCORD_BOT_TOKEN" Default="" Mode="" Description="Secret token from the Discord Developer Portal." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Discord server ID" Target="DISCORD_GUILD_ID" Default="" Mode="" Description="Numeric ID of the Discord server that may use the bot." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Discord channel ID" Target="DISCORD_CHANNEL_ID" Default="" Mode="" Description="Numeric ID of the only channel where commands are accepted." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Allowed Discord user IDs" Target="DISCORD_ALLOWED_USER_IDS" Default="" Mode="" Description="Comma-separated numeric IDs of friends who may use the bot." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Allowed Discord role IDs" Target="DISCORD_ALLOWED_ROLE_IDS" Default="" Mode="" Description="Optional comma-separated role IDs." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Dragonwilds container name" Target="DRAGONWILDS_CONTAINER_NAME" Default="runescape-dragonwilds" Mode="" Description="Exact name of the existing Dragonwilds Docker container." Type="Variable" Display="always" Required="true" Mask="false">runescape-dragonwilds</Config>
+  <Config Name="Restart timeout" Target="RESTART_TIMEOUT_SECONDS" Default="30" Mode="" Description="Seconds Docker gives the game server to stop cleanly." Type="Variable" Display="advanced" Required="true" Mask="false">30</Config>
+  <Config Name="Restart cooldown" Target="RESTART_COOLDOWN_SECONDS" Default="60" Mode="" Description="Minimum seconds between successful restart requests." Type="Variable" Display="advanced" Required="true" Mask="false">60</Config>
+</Container>
