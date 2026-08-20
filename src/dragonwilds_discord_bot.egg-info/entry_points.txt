@@ -1,2 +1,0 @@
-[console_scripts]
-dragonwilds-bot = dragonwilds_bot.bot:main
